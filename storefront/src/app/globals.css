@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+/*
+  Nutrika design tokens.
+  Palette is taken from the packaging: white ground, near-black ink and the
+  deep indigo-violet of the box. Nothing else is introduced.
+*/
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-display: var(--font-jost), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+
+  --color-ink: #0c0b12;
+  --color-body: #2b2a33;
+  --color-muted: #666572;
+  --color-line: #e6e5ec;
+  --color-surface: #f7f7fa;
+
+  --color-brand-50: #f5f4fc;
+  --color-brand-100: #eae8f9;
+  --color-brand-200: #d3cff2;
+  --color-brand-300: #b0a9e6;
+  --color-brand-400: #8479d6;
+  --color-brand-500: #5f52c4;
+  --color-brand-600: #473aad;
+  --color-brand-700: #382d96;
+  --color-brand-800: #2b2187;
+  --color-brand-900: #1e1763;
+  --color-brand-950: #130f3d;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: #fff;
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-brand-800);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 3px;
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Small uppercase label used above headings. */
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    /* optical compensation for the trailing letter-space */
+    margin-right: -0.3em;
+    text-transform: uppercase;
+  }
+
+  .display-1 {
+    font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.5rem);
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+  }
+  .display-2 {
+    font-size: clamp(2rem, 1.45rem + 2.4vw, 3.25rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+  .display-3 {
+    font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  /* Text link with a hairline that thickens on hover. */
+  .link {
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 0.2s, color 0.2s;
+  }
+  .link:hover {
+    color: var(--color-brand-700);
+  }
+
+  .field {
+    appearance: none;
+    background: #fff;
+    border: 1px solid #cfcdd8;
+    border-radius: 0;
+    color: var(--color-ink);
+    font-size: 1rem;
+    height: 3rem;
+    padding: 0 0.875rem;
+    transition: border-color 0.15s;
+    width: 100%;
+  }
+  .field::placeholder {
+    color: #9a99a6;
+  }
+  .field:hover {
+    border-color: #a3a1b3;
+  }
+  .field:focus {
+    border-color: var(--color-brand-700);
+    outline: 1px solid var(--color-brand-700);
+    outline-offset: 0;
+  }
+  select.field {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230c0b12' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+    background-position: right 0.875rem center;
+    background-repeat: no-repeat;
+    padding-right: 2.25rem;
+  }
+}
+
+/* Accordions built on <details>. Height animates where supported. */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 0.3s var(--ease-out-soft),
+      content-visibility 0.3s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+details .disclosure-icon {
+  transition: transform 0.25s var(--ease-out-soft);
+}
+details[open] .disclosure-icon {
+  transform: rotate(45deg);
+}
+
+/* Side sheets (cart, mobile menu) built on <dialog>. */
+dialog.sheet {
+  background: #fff;
+  border: 0;
+  color: inherit;
+  height: 100dvh;
+  inset: 0 0 0 auto;
+  margin: 0;
+  max-height: none;
+  max-width: none;
+  overflow: hidden;
+  padding: 0;
+  transform: translateX(100%);
+  transition: transform 0.35s var(--ease-out-soft),
+    overlay 0.35s allow-discrete, display 0.35s allow-discrete;
+  width: min(92vw, 27.5rem);
+}
+dialog.sheet.sheet-left {
+  inset: 0 auto 0 0;
+  transform: translateX(-100%);
+}
+dialog.sheet[open] {
+  transform: translateX(0);
+}
+@starting-style {
+  dialog.sheet[open] {
+    transform: translateX(100%);
+  }
+  dialog.sheet.sheet-left[open] {
+    transform: translateX(-100%);
+  }
+}
+dialog.sheet::backdrop {
+  background: rgb(12 11 18 / 0);
+  transition: background 0.35s, overlay 0.35s allow-discrete,
+    display 0.35s allow-discrete;
+}
+dialog.sheet[open]::backdrop {
+  background: rgb(12 11 18 / 0.45);
+}
+@starting-style {
+  dialog.sheet[open]::backdrop {
+    background: rgb(12 11 18 / 0);
+  }
+}
+html:has(dialog.sheet[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}

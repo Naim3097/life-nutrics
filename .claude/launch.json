@@ -1,0 +1,30 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "nutrika-storefront",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "storefront",
+        "run",
+        "dev"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "nutrika-storefront-prod",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "storefront",
+        "run",
+        "start",
+        "--",
+        "-p",
+        "3100"
+      ],
+      "port": 3100
+    }
+  ]
+}
